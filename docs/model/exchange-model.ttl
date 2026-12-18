@@ -137,6 +137,7 @@ acqf-qcp-model:exchange-model
         acqf-qcp-model:ao-nqf-levels,
         acqf-qcp-model:bw-nqf-levels,
         acqf-qcp-model:cv-nqf-levels,
+        acqf-qcp-model:eg-nqf-levels,
         acqf-qcp-model:gh-nqf-levels,
         acqf-qcp-model:ke-nqf-levels,
         acqf-qcp-model:ls-nqf-levels,
