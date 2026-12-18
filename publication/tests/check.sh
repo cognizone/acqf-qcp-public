@@ -27,10 +27,9 @@ cp "$tests/notation.ttl" "$work/notation-data.ttl"
 arq --data="$work/notation-report.ttl" --query="$tests/notation-report.rq" --results=TSV > "$work/notation-actual.tsv"
 printf '?focus\n<urn:test:case:duplicate1>\n<urn:test:case:duplicate2>\n<urn:test:case:numeric1>\n<urn:test:case:numeric2>\n' > "$work/notation-expected.tsv"
 diff -u "$work/notation-expected.tsv" "$work/notation-actual.tsv"
-# Optional historical contract belongs to the product, not the shared runner.
-baseline=$(jq -r '.baseline // empty' "$expectations/contract.json")
+# Compare with the validator consumed by the product in this checkout.
+baseline=$(jq -r '.baselinePath // empty' "$expectations/contract.json")
 if [[ -n $baseline ]]; then
-  git -C "$common" show "$baseline:$(jq -er '.baselinePath' "$expectations/contract.json")" > "$work/baseline.ttl"
-  rdfcompare "$model" "$work/baseline.ttl" TURTLE TURTLE
+  rdfcompare "$model" "$common/$baseline" TURTLE TURTLE
 fi
 echo "Passed level, cardinality, diagnostic and notation checks"
