@@ -17,6 +17,7 @@ acqf-qcp-internal:virtualspace-nqfs
         :ao-nqf,
         :bw-nqf,
         :cv-nqf,
+        :eg-nqf,
         :gh-nqf,
         :ke-nqf,
         :ls-nqf,
@@ -55,6 +56,13 @@ acqf-qcp-internal:virtualspace-nqfs
     skos:prefLabel "(Cabo Verde) Quadro Nacional de Qualificações (QNQ) - NQF"@pt ;
     skos:altLabel  "QNQ NQF"@pt
 .
+
+:eg-nqf
+    a              skos:Concept ;
+    skos:inScheme  acqf-qcp-internal:virtualspace-nqfs ;
+    dct:relation   <https://data.acqf-qcp.africa/model/eg-nqf-levels> ;
+    skos:prefLabel "(Egypt) National Qualifications Framework"@en ;
+    skos:altLabel  "NQF"@en .
 
 :gh-nqf
     a              skos:Concept ;
