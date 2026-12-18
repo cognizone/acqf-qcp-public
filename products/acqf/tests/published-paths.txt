@@ -18,6 +18,7 @@ model/examples/import-maximal.json
 model/examples/import-minimal.json
 model/exchange-extended-model.ttl
 model/exchange-model.ttl
+model/eg-nqf-levels
 model/gh-nqf-levels
 model/import-frame.json
 model/internal/editorial-statuses

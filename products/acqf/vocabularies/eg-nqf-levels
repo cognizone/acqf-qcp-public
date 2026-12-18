@@ -1,0 +1,62 @@
+@prefix acqf-qcp-model: <https://data.acqf-qcp.africa/model/> .
+@prefix :               <https://data.acqf-qcp.africa/model/eg-nqf-levels/resource/> .
+@prefix dct:            <http://purl.org/dc/terms/> .
+@prefix skos:           <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:            <http://www.w3.org/2001/XMLSchema#> .
+
+acqf-qcp-model:eg-nqf-levels
+    a                  skos:ConceptScheme ;
+    dct:title          "National Qualifications Framework"@en ;
+    dct:description    "Egypt’s framework has eight levels. Its two domains are knowledge and understanding, and skills. Skills cover cognitive skills, professional skills, responsibility and autonomy, communication and ICT. The examples below illustrate qualification types. The ETF reported no formal placements in 2025."@en ;
+    dct:created        "2026-12-18"^^xsd:date ;
+    dct:license        <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source         "European Training Foundation (2025), National Qualifications Framework - Egypt, Turin, Italy. Sections 1 and 4.1–4.2, pp. 3, 5–6. Adapted into SKOS with translated level labels and summarised examples."@en ;
+    skos:hasTopConcept :level-1, :level-2, :level-3, :level-4, :level-5, :level-6, :level-7, :level-8 .
+
+:level-1
+    a               skos:Concept ;
+    skos:inScheme   acqf-qcp-model:eg-nqf-levels ;
+    skos:prefLabel  "Level 1"@en, "Niveau 1"@fr, "Nível 1"@pt ;
+    skos:example    "General primary certificate."@en .
+
+:level-2
+    a               skos:Concept ;
+    skos:inScheme   acqf-qcp-model:eg-nqf-levels ;
+    skos:prefLabel  "Level 2"@en, "Niveau 2"@fr, "Nível 2"@pt ;
+    skos:example    "Nine-year certificate or general preparatory certificate."@en .
+
+:level-3
+    a               skos:Concept ;
+    skos:inScheme   acqf-qcp-model:eg-nqf-levels ;
+    skos:prefLabel  "Level 3"@en, "Niveau 3"@fr, "Nível 3"@pt ;
+    skos:example    "Three-year general or technical secondary certificate, or level 3 diploma."@en .
+
+:level-4
+    a               skos:Concept ;
+    skos:inScheme   acqf-qcp-model:eg-nqf-levels ;
+    skos:prefLabel  "Level 4"@en, "Niveau 4"@fr, "Nível 4"@pt ;
+    skos:example    "Two-year technical diploma."@en .
+
+:level-5
+    a               skos:Concept ;
+    skos:inScheme   acqf-qcp-model:eg-nqf-levels ;
+    skos:prefLabel  "Level 5"@en, "Niveau 5"@fr, "Nível 5"@pt ;
+    skos:example    "Bachelor, licence or professional bachelor."@en .
+
+:level-6
+    a               skos:Concept ;
+    skos:inScheme   acqf-qcp-model:eg-nqf-levels ;
+    skos:prefLabel  "Level 6"@en, "Niveau 6"@fr, "Nível 6"@pt ;
+    skos:example    "Postgraduate diploma."@en .
+
+:level-7
+    a               skos:Concept ;
+    skos:inScheme   acqf-qcp-model:eg-nqf-levels ;
+    skos:prefLabel  "Level 7"@en, "Niveau 7"@fr, "Nível 7"@pt ;
+    skos:example    "Master, professional master or professional master in technology."@en .
+
+:level-8
+    a               skos:Concept ;
+    skos:inScheme   acqf-qcp-model:eg-nqf-levels ;
+    skos:prefLabel  "Level 8"@en, "Niveau 8"@fr, "Nível 8"@pt ;
+    skos:example    "Doctorate, professional doctorate or professional doctorate in technology."@en .
