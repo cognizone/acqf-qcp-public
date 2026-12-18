@@ -1,11 +1,9 @@
 # QCP model and vocabulary sources
 
 This repository maintains the shared QCP model and ACQF/ETF product definitions.
-Push source changes to `dev2`: GitHub Actions builds, validates and uploads the
-complete **DEV preview artifact**. Local builds are optional.
-
-**The live ACQF website is used by PROD and is frozen.** This branch has no deployment
-job and does not change hosting settings, application URLs, acc or production.
+Pull requests targeting `dev` produce a validated preview. Successful pushes to
+`dev` also publish the generated site on `dev-published` for ACQF DEV.
+The live website, ACC and PROD remain unchanged.
 
 ## Source and output
 
@@ -14,7 +12,7 @@ job and does not change hosting settings, application URLs, acc or production.
 - `src/main/kotlin/publication/`: the publication tool; model assembly, references and catalogue helpers.
 - `src/test/kotlin/publication/`: publication boundary and failure-handling tests.
 - `publication/`: shared queries, RDF test fixtures and lean shell entry points.
-- `build/site/`: complete generated artifact, built by CI; never committed.
+- `build/site/`: complete generated artifact, published by CI on `dev-published` only.
 - `docs/`: frozen legacy snapshot retained for existing consumers and hosting compatibility. It is not a build input, output or freshness requirement.
 
 Publication manifests declare a `publicBaseUrl` for common, ACQF and ETF. Product
@@ -33,14 +31,13 @@ switched to this artifact automatically.
 ## Normal workflow
 
 1. Edit maintained sources and product expectations.
-2. Commit and push to `dev2`, or open a pull request targeting it.
+2. Commit and push to `dev`, or open a pull request targeting it.
 3. CI runs the build and checks, enforces that it changed no repository files, and
    uploads `public-data-site-<commit SHA>` on success.
-4. Download the artifact for review. A future deployment must target a separately
-   selected DEV environment; deployment is outside this workflow.
+4. Review the preview before merging. After merge, check the publication job
+   and the files on `dev-published` before restarting ACQF DEV.
 
-Do not regenerate or commit `docs/` for source changes. Its raw GitHub URLs continue
-to expose the retained snapshot, not the latest generated preview.
+Keep `docs/` frozen for legacy consumers. See [DEV publication](publication/DEPLOYMENT.md).
 
 ## Optional local checks
 
