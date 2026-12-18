@@ -1,4 +1,5 @@
 {
   "prefixes": 1,
-  "baseline": "validation-baseline.ttl"
+  "baseline": "d2d0fde32dcf66086b7632d81285dac168bce988",
+  "baselinePath": "docs/model/exchange-model.ttl"
 }

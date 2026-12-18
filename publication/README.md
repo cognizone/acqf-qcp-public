@@ -178,24 +178,24 @@ release. All output stays under ignored `build/`; model-only builds use
 
 CI performs the normal build and checks, then uploads the clean artifact. Developers
 commit sources and expectations only; local builds are optional for previewing or
-troubleshooting. Only the generated branch receives automated commits.
+troubleshooting. No bot generates commits or synchronizes the legacy snapshot.
 
 ## Checks
 
 The full check rebuilds the clean site and validates the artifact itself. It
 verifies declared publication targets, both validation contracts, legacy URL paths
 and reference anchors. It does not require any generated files in Git or compare
-against the retained `docs/` tree. ACQF compares the generated validation graph with
-`products/acqf/tests/validation-baseline.ttl`. For intentional contract changes,
-review the graph differences and update that fixture in the same PR.
+against the retained `docs/` tree. The immutable historical ACQF baseline is read
+from its explicit Git commit/path; future intended contract changes require reviewing
+that test expectation, not rewriting the production website snapshot.
 
 The Kotlin tests cover context paths, legacy exceptions, private-source isolation,
 output collisions, path boundaries and failure diagnostics. Source-validation and
 generation failures leave the previous site intact; staging is cleaned afterwards.
 
-Shared malformed-input fixtures run once. Product tests exercise all registered ACQF product levels
+Shared malformed-input fixtures run once. Product tests exercise all 161 ACQF levels
 and ETF's eight EQF and ten Bangladesh BNQF levels, cardinalities, invalid/mixed
-values, diagnostics and duplicate notation. ACQF additionally pins its complete validation graph, the
+values, diagnostics and duplicate notation. ACQF additionally pins its historical complete validation graph, the 44
 retained ACQF public files and existing model-reference anchors.
 
 Catalogue-to-documentation checks resolve each referenced scheme to its local RDF
@@ -222,9 +222,14 @@ ACQF has no new URL prefix or compatibility aliases. RDF identifiers remain inta
 The older South Africa `za-qf-levels` resource stays available at its existing URL;
 the current catalogue binds `za-nqf-levels`.
 
-CI uploads the validated site for review. On pushes to `dev`, it also publishes
-that artifact to `dev-published`. See [DEPLOYMENT.md](DEPLOYMENT.md) for
-the ACQF DEV rollout and rollback steps.
+CI runs the complete check, asserts the working tree stayed unchanged and uploads
+only `build/site/` as a preview artifact. There are no deployment jobs or hosting
+changes. In particular, `https://data.acqf-qcp.africa/` is a production dependency
+and must not be updated. A future rollout can target only a separately selected
+DEV environment. See [DEPLOYMENT.md](DEPLOYMENT.md).
+
+Existing raw GitHub consumers continue to see the frozen `docs/` snapshot. It must
+not be presented as the latest source preview. No current application URL is changed.
 
 ## Snapshot provenance
 

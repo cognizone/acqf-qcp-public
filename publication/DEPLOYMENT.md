@@ -1,31 +1,54 @@
-# ACQF DEV publication
+# DEV preview boundary — no production deployment
 
-Pull requests targeting `dev` build and validate both product contracts and upload
-`public-data-site-<commit SHA>` for review. Only successful pushes to `dev` can
-publish. The publish job downloads the validated artifact and commits its contents
-at the root of `dev-published`. The branch contains generated files only. Each
-commit records the source SHA and preserves the previous publication as its parent.
+The existing `https://data.acqf-qcp.africa/` website is used by PROD. It is frozen.
+Do not publish this artifact there, change its Pages source/domain/settings, update
+acc/public branches, or switch current application configuration as part of this work.
 
-## Rollout
+## What GitHub Actions does
 
-1. Merge the publication changes first. Check that the publish job succeeded.
-2. Verify these paths under
-   `https://raw.githubusercontent.com/cognizone/acqf-qcp-public/refs/heads/dev-published/`
-   before switching the backend. Allow time for raw GitHub caches to refresh.
-   - `model/exchange-model.ttl`
-   - `model/contexts/import.json`
-   - `model/import-frame.json`
-3. Deploy the ACQF DEV backend with matching packaged vocabularies. Restart it
-   after model changes because it loads SHACL shapes at startup.
-4. Check an otherwise valid Egyptian qualification using level 8, then confirm
-   that the same import with level 9 fails validation.
+On pushes and pull requests targeting `dev2`, the workflow:
 
-ETF PoC DEV continues to use the frozen snapshot. This workflow leaves GitHub
-Pages, ACC, PROD and the RDF identifiers unchanged.
+1. Builds a clean `build/site/` entirely from maintained sources.
+2. Validates ACQF and ETF contracts, model references, catalogue links and public paths.
+3. Checks that the build left the Git working tree unchanged.
+4. Uploads `build/site/` as `public-data-site-<commit SHA>`.
 
-## Rollback
+There is no deployment job, Pages write permission, environment deployment,
+repository dispatch, application rollout or bot commit. Source changes never require
+a developer to regenerate and commit website files locally.
 
-Revert the offending source change on `dev` and let CI republish. For immediate
-recovery, pin the three backend URLs to the preceding publication commit SHA
-in place of `refs/heads/dev-published` and restart ACQF DEV. Restore the branch
-URLs after verifying the corrected artifact.
+## Retained compatibility snapshot
+
+The tracked `docs/` tree is deliberately frozen. No task reads it as generation
+input, writes it, or requires it to match new source changes. Existing raw GitHub
+consumers and existing hosting arrangements are left alone. A raw URL under
+`dev2/docs/` is a legacy snapshot, not a preview of the latest source.
+
+The ACQF regression baseline is also frozen, but has a different role: its explicit
+historical commit/path in `products/acqf/tests/contract.json` is read from Git objects
+to preserve the approved validation contract. It does not depend on working-tree
+`docs/` or make that folder a required build artifact.
+
+## Future DEV rollout
+
+When a DEV target has been explicitly selected and authorized:
+
+1. Configure `publicBaseUrl` in the common, ACQF and ETF manifests for the selected
+   DEV destinations, then choose a successful revision and its matching artifact.
+   These settings control cross-publication links, not deployment or RDF IRIs.
+2. Deploy the whole artifact to that separate DEV target, preserving relative paths.
+3. Verify `/model/exchange-model.ttl`, `/etf/model/exchange-model.ttl` and the product
+   documentation on the DEV target.
+4. Change only explicitly selected development/local application configurations to
+   those DEV URLs and compatible vocabulary lookups; test startup and sample imports.
+
+No DEV hostname or deployment mechanism is assumed or configured here. RDF identifiers
+can keep their established namespaces while documents are served from a DEV URL.
+Existing production URLs, the live ACQF website and production application consumers
+stay unchanged. This procedure does not authorize a later production rollout.
+
+## DEV rollback
+
+Keep the preceding DEV artifact and development application settings. Roll back the
+DEV site as one artifact, and revert only the development settings changed in that
+rollout. Production hosting and production settings are outside this process.

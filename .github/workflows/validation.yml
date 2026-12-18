@@ -1,4 +1,4 @@
-name: Validate and publish DEV data
+name: Build and validate DEV preview artifact
 on:
   push:
     branches: [dev]
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -33,19 +33,3 @@ jobs:
           name: public-data-site-${{ github.sha }}
           path: build/site/
           if-no-files-found: error
-
-  publish:
-    needs: validation
-    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v6
-        with:
-          name: public-data-site-${{ github.sha }}
-          path: build/site
-      - name: Publish the validated site to dev-published
-        run: bash publication/publish-dev.sh
